@@ -1,6 +1,9 @@
 noradle-fcgi 可以连接 nginx 和 oracle server process，那么 noradle 拥抱 nginx 的意义何在呢？
 
 * nginx 比基于 node.js 的 http 服务效率更高
+  - reverse proxy 可以支持灵活的 cache 配置
+  - gzip
+  - 解放 noradle-http 的 http 协议处理开销
 * nginx 作为统一的发布端口后台可以集成大量不同类型技术开发的后台服务
   - CGI/SCGI/FCGI/WCGI
   - reverse http proxy, support websocket
