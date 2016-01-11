@@ -53,3 +53,12 @@ node.js 实现接受多个连接，每个连接同时只接受一个请求的数
 * oracle 的响应直接转发到绑定的 nginx 到 noracle-fcgi 连接上
 
 采用这种方式，请求到oracle通道的派发最为简单高效，就好像 nginx 直接连接到多个 oracle server process 上。
+
+
+```text
+     (multiplexed or not)               (utl_tcp)
+. nginx  ===========>  noradle-fcgi  <----------  oracle processes
+                     (node.js|python)                  (oracle)
+                             ^
+.                      monitor/console
+```
