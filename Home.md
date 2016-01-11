@@ -42,3 +42,14 @@ node.js 实现接受多个连接，每个连接同时只接受一个请求的数
 * FCGI_MAX_REQS:n 直接设置成 dispatcher 给予的最大连接数即可
 * FCGI_MPXS_CONNS:0 代表接受多路复
 
+非多路复用，多条链路，每条链路无并发模式的快速路由方法
+--------------------------------------------------
+（注：这里的 nginx 泛指如 nginx 的支持 fast CGI 协议的 web server)
+
+* noradle-fcgi 接受多个 oracle server process 的反向连接（当然有握手过程，通 noradle-dispatcher 完全一样）
+* nginx 建立多个到 noradle-fcgi 的连接
+* noradle-fcgi 将每个 nginx 连接绑定一个空闲的 oracle 连接，并且一直保持
+* nginx 发送的 app level 请求直接转发到绑定的 oracle 连接上
+* oracle 的响应直接转发到绑定的 nginx 到 noracle-fcgi 连接上
+
+采用这种方式，请求到oracle通道的派发最为简单高效，就好像 nginx 直接连接到多个 oracle server process 上。
